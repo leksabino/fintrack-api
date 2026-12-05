@@ -20,4 +20,4 @@ app.include_router(transactions.router)
 
 @app.get("/")
 def root():
-    return {"msg": "Fintrack API rodando"}
+    return {"message": "Fintrack API rodando"}
