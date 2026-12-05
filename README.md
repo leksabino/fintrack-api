@@ -59,6 +59,10 @@ O projeto permite criar usuário, fazer login com JWT, criar categorias e regist
     │   │   ├── categories.py
     │   │   └── transactions.py
     │   └── utils/
+    ├── frontend/
+    │   ├── index.html
+    │   ├── style.css
+    │   └── app.js
     ├── docs/
     │   └── modelagem.md
     ├── tests/
@@ -81,6 +85,8 @@ O projeto permite criar usuário, fazer login com JWT, criar categorias e regist
 3. Abrir no navegador:
 
     http://127.0.0.1:8000/docs
+
+4. Para testar o frontend simples, abrir o arquivo `frontend/index.html` no navegador.
 
 ## Endpoints
 
@@ -149,11 +155,24 @@ Como funciona:
 - `get_current_user` só aceita `type` igual a `access`
 - `POST /auth/refresh` recebe o `refresh_token`, valida, e devolve 2 crachás novos. Isso se chama rotação.
 
-Como testar no /docs:
+## Frontend simples - Como ele usa o refresh
 
-1. Fazer login em POST /auth/login e copiar o `refresh_token`
-2. Chamar POST /auth/refresh com esse `refresh_token`
-3. Receber um `access_token` novo e um `refresh_token` novo, sem digitar senha
+O frontend é só para demonstrar o backend. Ele não é o produto.
+
+Como ele funciona:
+
+- Depois do login, guarda `access_token` e `refresh_token` no `localStorage`
+- Toda chamada manda `Authorization: Bearer <access_token>`
+- Se o backend devolver `401`, o frontend chama `POST /auth/refresh` sozinho, guarda os 2 novos, e tenta de novo
+- Só se o refresh também vencer, depois de 7 dias, é que ele pede email e senha de novo
+- O backend libera o CORS para o frontend conseguir chamar a API
+
+Como testar:
+
+1. Rodar `uvicorn app.main:app --reload`
+2. Abrir `frontend/index.html`
+3. Fazer login com o mesmo email e senha do /docs
+4. Criar transação e ver na lista
 
 ## Testes
 
