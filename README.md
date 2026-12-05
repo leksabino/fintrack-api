@@ -28,7 +28,7 @@ O projeto permite criar usuário, fazer login com JWT, criar categorias e regist
 
 ## Estrutura do projeto
 
-    fintrack-api/
+        fintrack-api/
     ├── app/
     │   ├── main.py
     │   ├── config.py
@@ -53,15 +53,19 @@ O projeto permite criar usuário, fazer login com JWT, criar categorias e regist
     │   │   ├── category_service.py
     │   │   ├── transaction_service.py
     │   │   └── auth_service.py
-    │   └── routes/
-    │       ├── users.py
-    │       ├── auth.py
-    │       ├── categories.py
-    │       └── transactions.py
+    │   ├── routes/
+    │   │   ├── users.py
+    │   │   ├── auth.py
+    │   │   ├── categories.py
+    │   │   └── transactions.py
+    │   └── utils/
+    ├── docs/
+    │   └── modelagem.md
     ├── tests/
     │   └── test_main.py
-    ├── requirements.txt
     ├── .env.example
+    ├── .gitignore
+    ├── requirements.txt
     └── README.md
 
 ## Como rodar
