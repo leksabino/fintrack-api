@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fintrack - Lume</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Fintrack - Lume</h1>
+    <p class="subtitle">Controle financeiro simples</p>
+
+    <section id="loginSection">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label>Email</label>
+        <input id="email" type="email" placeholder="lekteste2@teste.com" required />
+        <label>Senha</label>
+        <input id="password" type="password" placeholder="123456" required />
+        <button type="submit">Entrar</button>
+      </form>
+      <p id="loginError" class="error"></p>
+      <p class="hint">Use o mesmo email e senha que você usa no /docs</p>
+    </section>
+
+    <section id="appSection" style="display: none;">
+      <div class="topo">
+        <h2>Minhas transações</h2>
+        <button id="logoutBtn" type="button">Sair</button>
+      </div>
+
+      <form id="transactionForm">
+        <label>Valor</label>
+        <input id="amount" type="number" step="0.01" placeholder="50.5" required />
+        <label>Tipo</label>
+        <select id="type">
+          <option value="saida">Saída</option>
+          <option value="entrada">Entrada</option>
+        </select>
+        <label>Descrição</label>
+        <input id="description" type="text" placeholder="Almoço" required />
+        <label>Categoria ID</label>
+        <input id="categoryId" type="number" placeholder="1" required />
+        <button type="submit">Criar transação</button>
+      </form>
+
+      <ul id="transactionList"></ul>
+      <p id="transactionError" class="error"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
