@@ -1,19 +1,17 @@
 from fastapi import APIRouter, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
-from app.database import SessionLocal
-from app.schemas.auth import Token
-from app.services import auth_service
+
+from app.database import get_db
+from app.schemas.auth import RefreshRequest, Token
+from app.services.auth_service import login_service, refresh_service
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
 @router.post("/login", response_model=Token)
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    return auth_service.login_service(db, form_data.username, form_data.password)
+    return login_service(db, username=form_data.username, password=form_data.password)
+
+@router.post("/refresh", response_model=Token)
+def refresh(request: RefreshRequest, db: Session = Depends(get_db)):
+    return refresh_service(db, refresh_token=request.refresh_token)
