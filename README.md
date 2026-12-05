@@ -106,11 +106,12 @@ Criar usuário:
 
 Fazer login:
 
-    POST /auth/login
-    {
-      "email": "lek@lume.com",
-      "password": "123456"
-    }
+No /docs, clicar em Authorize lá em cima e colocar:
+
+    username: lek@lume.com
+    password: 123456
+
+O username é o email. O /docs vai buscar o token sozinho.
 
 Criar transação:
 
@@ -121,6 +122,24 @@ Criar transação:
       "description": "Almoço",
       "category_id": 1
     }
+
+## Dia 2 - Transações com usuário do token
+
+Antes, as transações usavam `user_id = 1` fixo. Todo mundo via tudo.
+
+Agora, as transações usam o token JWT:
+
+- O login devolve um token com `sub` igual ao id do usuário
+- A rota de transações usa `get_current_user`, que abre o token e descobre quem está logado
+- Cada usuário só cria e só lista as transações dele
+- O login aceita formulário, para o botão Authorize do /docs funcionar
+
+Como testar no /docs:
+
+1. Criar usuário em POST /users/
+2. Clicar em Authorize lá em cima e colocar username igual ao email e password
+3. Criar transação em POST /transactions/
+4. Listar em GET /transactions/ e ver que só aparece a do usuário logado
 
 ## Testes
 
