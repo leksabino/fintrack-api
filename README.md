@@ -88,7 +88,8 @@ O projeto permite criar usuário, fazer login com JWT, criar categorias e regist
 | --- | --- | --- |
 | GET | / | Verifica se a API está rodando |
 | POST | /users/ | Cria usuário |
-| POST | /auth/login | Faz login e devolve token |
+| POST | /auth/login | Faz login e devolve access e refresh |
+| POST | /auth/refresh | Troca refresh por access novo |
 | POST | /categories/ | Cria categoria |
 | POST | /transactions/ | Cria transação |
 | GET | /transactions/ | Lista transações |
@@ -134,12 +135,25 @@ Agora, as transações usam o token JWT:
 - Cada usuário só cria e só lista as transações dele
 - O login aceita formulário, para o botão Authorize do /docs funcionar
 
+## Dia 3 - Refresh token com rotação
+
+Agora o login devolve 2 crachás:
+
+- `access_token`: dura 30 minutos, é o que usa para criar transação
+- `refresh_token`: dura 7 dias, é o que usa para pedir um access novo sem digitar senha
+
+Como funciona:
+
+- `create_access_token` coloca `"type": "access"`
+- `create_refresh_token` coloca `"type": "refresh"`
+- `get_current_user` só aceita `type` igual a `access`
+- `POST /auth/refresh` recebe o `refresh_token`, valida, e devolve 2 crachás novos. Isso se chama rotação.
+
 Como testar no /docs:
 
-1. Criar usuário em POST /users/
-2. Clicar em Authorize lá em cima e colocar username igual ao email e password
-3. Criar transação em POST /transactions/
-4. Listar em GET /transactions/ e ver que só aparece a do usuário logado
+1. Fazer login em POST /auth/login e copiar o `refresh_token`
+2. Chamar POST /auth/refresh com esse `refresh_token`
+3. Receber um `access_token` novo e um `refresh_token` novo, sem digitar senha
 
 ## Testes
 
