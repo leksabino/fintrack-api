@@ -1,11 +1,17 @@
 from fastapi import FastAPI
-from app.database import engine, Base
-from app.models import user, category, transaction
-from app.routes import users, auth, categories, transactions
+from fastapi.middleware.cors import CORSMiddleware
 
-Base.metadata.create_all(bind=engine)
+from app.routes import auth, categories, transactions, users
 
 app = FastAPI(title="Fintrack API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(users.router)
 app.include_router(auth.router)
@@ -14,4 +20,4 @@ app.include_router(transactions.router)
 
 @app.get("/")
 def root():
-    return {"message": "Fintrack API rodando"}
+    return {"msg": "Fintrack API rodando"}
